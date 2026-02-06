@@ -1,6 +1,6 @@
-package core.application.port.in;
+package app.focusgroup.focusgrow.core.application.port.in;
 
-import core.application.domain.Tone;
+import app.focusgroup.focusgrow.core.application.domain.Tone;
 import jakarta.annotation.Nullable;
 import jakarta.persistence.Enumerated;
 import jakarta.validation.constraints.NotNull;

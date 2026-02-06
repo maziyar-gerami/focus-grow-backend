@@ -1,6 +1,6 @@
-package core.adapter.in.rest;
+package app.focusgroup.focusgrow.core.adapter.in.rest;
 
-import core.application.port.in.CreateCoverLetterUseCase;
+import app.focusgroup.focusgrow.core.application.port.in.CreateCoverLetterUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

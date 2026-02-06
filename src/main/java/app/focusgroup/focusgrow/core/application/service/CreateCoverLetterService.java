@@ -1,7 +1,7 @@
-package core.application.service;
+package app.focusgroup.focusgrow.core.application.service;
 
-import core.application.port.in.CreateCoverLetterUseCase;
-import core.application.port.out.GenerateCoverLetterPort;
+import app.focusgroup.focusgrow.core.application.port.in.CreateCoverLetterUseCase;
+import app.focusgroup.focusgrow.core.application.port.out.GenerateCoverLetterPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

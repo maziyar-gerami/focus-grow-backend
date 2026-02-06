@@ -1,6 +1,6 @@
-package core.application.port.out;
+package app.focusgroup.focusgrow.core.application.port.out;
 
-import core.application.domain.Tone;
+import app.focusgroup.focusgrow.core.application.domain.Tone;
 import lombok.Builder;
 
 public interface GenerateCoverLetterPort {

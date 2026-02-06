@@ -1,4 +1,4 @@
-package core.application.domain;
+package app.focusgroup.focusgrow.core.application.domain;
 
 public enum Tone {
     SAME_AS_DESCRIPTION,
