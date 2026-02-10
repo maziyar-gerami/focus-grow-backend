@@ -15,21 +15,20 @@ public interface CreateCoverLetterUseCase {
     @Getter
     class Param {
 
-        @NotNull
+        @NotNull(message = JOB_DESCRIPTION_REQUIRED)
         String jobDescription;
 
         @Nullable
         String extraNotes;
 
         @NotNull
-        @Enumerated
         Tone tone;
 
         @Builder
         public Param(String jobDescription, @Nullable String extraNotes, String tone) {
             this.jobDescription = jobDescription;
             this.extraNotes = extraNotes;
-            this.tone = Tone.valueOf(tone);
+            this.tone = Tone.parseTone(tone);
         }
     }
 
