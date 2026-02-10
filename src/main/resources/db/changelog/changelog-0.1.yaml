@@ -1,0 +1,81 @@
+databaseChangeLog:
+
+  - changeSet:
+      id: fg-01
+      author: Maziyar
+      changes:
+        - createTable:
+            tableName: cl_user
+            schemaName: public
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: email
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: first_name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: last_name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: linked_in
+                  type: VARCHAR(255)
+              - column:
+                  name: phone_number
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: telegram
+                  type: VARCHAR(255)
+              - column:
+                  name: website
+                  type: VARCHAR(255)
+
+  - changeSet:
+      id: fg-02
+      author: Maziyar
+      changes:
+        - insert:
+            tableName: cl_user
+            schemaName: public
+            columns:
+              - column:
+                  name: id
+                  valueNumeric: 1
+              - column:
+                  name: email
+                  value: "contact@maziyar-gerami.ir"
+              - column:
+                  name: first_name
+                  value: "Maziyar"
+              - column:
+                  name: last_name
+                  value: "Gerami"
+              - column:
+                  name: linked_in
+                  value: maziyar-gerami
+              - column:
+                  name: phone_number
+                  value: "+989183097717"
+              - column:
+                  name: telegram
+                  value: '@maziyar_gerami'
+              - column:
+                  name: website
+                  value: "www.maziyar-gerami.ir"
+
+
+            
