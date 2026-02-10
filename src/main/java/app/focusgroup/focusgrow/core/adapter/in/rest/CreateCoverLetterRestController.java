@@ -16,7 +16,7 @@ public class CreateCoverLetterRestController {
 
     private final CreateCoverLetterUseCase useCase;
 
-    @PostMapping("/cover-letter")
+    @PostMapping("/document/cover-letter")
     public ResponseEntity<CreateCoverLetterResponseDto> createCoverLetter(@RequestBody CreateCoverLetterRequestDto requestDto){
         var result = useCase.create(CreateCoverLetterUseCase.Param.builder()
                         .jobDescription(requestDto.jobDescription())
