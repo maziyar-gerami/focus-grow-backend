@@ -9,10 +9,10 @@ public interface CreatePromptPort {
     String create(Param param);
 
     @Builder
-    record Param(String jobDescription,
+    record Param(String rawPrompt,
+                 String jobDescription,
                  Tone tone,
                  String extraNotes,
-                 String nots,
                  User user) {
     }
 }

@@ -1,7 +1,6 @@
 package app.focusgroup.focusgrow.core.adapter.out.ai;
 
 import app.focusgroup.focusgrow.core.application.port.out.coverletter.CreatePromptPort;
-import app.focusgroup.focusgrow.core.common.MessageKeys;
 import com.openai.client.OpenAIClient;
 import com.openai.client.okhttp.OpenAIOkHttpClient;
 import com.openai.models.responses.Response;
@@ -10,9 +9,9 @@ import app.focusgroup.focusgrow.core.application.port.out.coverletter.GenerateCo
 import com.openai.models.responses.ResponseOutputText;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.MessageSource;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.stereotype.Component;
 
-import java.util.Locale;
 import java.util.Optional;
 
 @Component
@@ -23,20 +22,13 @@ public class AiAdapter implements GenerateCoverLetterPort, CreatePromptPort {
 
     @Override
     public String create(CreatePromptPort.Param param) {
-        var prompt = messageSource.getMessage(
-                MessageKeys.GENERATE_COVER_LETTER_PROMPT,
-                null,
-                Locale.getDefault()
-        );
-
+        var prompt = messageSource.getMessage(param.rawPrompt(), null, LocaleContextHolder.getLocale());
         return prompt
                 .replace("{{JOB_DESCRIPTION}}", param.jobDescription())
                 .replace("{{TONE}}", param.tone().name())
                 .replace("{{USER_PROFILE}}", param.user().toString())
                 .replace("{{EXTRA_NOTES}}",
-                        Optional.ofNullable(param.extraNotes()).orElse(""))
-                .replace("{{NOTS}}",
-                        Optional.ofNullable(param.nots()).orElse(""));
+                        Optional.of(param.extraNotes()).orElse(""));
     }
 
     @Override
