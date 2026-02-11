@@ -77,5 +77,40 @@ databaseChangeLog:
                   name: website
                   value: "www.maziyar-gerami.ir"
 
+  - changeSet:
+      id: fg-03
+      author: Maziyar Gerami
+      changes:
+        - update:
+            tableName: cl_user
+            schemaName: public
+            columns:
+              - column:
+                  name: id
+                  valueNumeric: 12
+              - column:
+                  name: first_name
+                  value: "Maziyar"
+              - column:
+                  name: last_name
+                  value: "Gerami"
+              - column:
+                  name: email
+                  value: "contact@maziyar-gerami.ir"
+              - column:
+                  name: linked_in
+                  value: "https://www.linkedin.com/in/maziyar-gerami/"
+              - column:
+                  name: phone_number
+                  value: "+989396919921"
+              - column:
+                  name: telegram
+                  value: "https://t.me/maziyar_gerami"
+              - column:
+                  name: website
+                  value: "www.maziyar-gerami.ir"
+            where: id = 1
+
+
 
             
